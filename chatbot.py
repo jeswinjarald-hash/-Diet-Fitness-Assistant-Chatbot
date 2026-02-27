@@ -222,3 +222,20 @@ def run_cli_chatbot():
 
 if __name__ == '__main__':
     run_cli_chatbot()
+
+# ===== WEB ENTRY POINT =====
+
+_bot_instance = None
+
+
+def get_response(user_text: str) -> str:
+    global _bot_instance
+
+    if _bot_instance is None:
+        _bot_instance = DietFitnessChatbot()
+
+    reply = _bot_instance.process_message(user_text)
+
+    print("FULL RESPONSE:", repr(reply))   # ← ADD THIS
+
+    return reply
