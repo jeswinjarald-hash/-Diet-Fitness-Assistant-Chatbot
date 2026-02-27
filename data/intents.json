@@ -1,0 +1,296 @@
+{
+    "intents": [
+        {
+            "tag": "greeting",
+            "patterns": [
+                "hello",
+                "hi",
+                "hey",
+                "good morning",
+                "good afternoon",
+                "good evening",
+                "hi there",
+                "hello there",
+                "greetings",
+                "what's up",
+                "howdy"
+            ],
+            "responses": [
+                "Hello! I'm your diet and fitness assistant. How can I help you today?",
+                "Hi there! Ready to help you with your fitness goals!",
+                "Hey! What would you like to know about diet or fitness?"
+            ]
+        },
+        {
+            "tag": "goodbye",
+            "patterns": [
+                "bye",
+                "goodbye",
+                "see you",
+                "see you later",
+                "take care",
+                "exit",
+                "quit",
+                "close",
+                "end",
+                "stop"
+            ],
+            "responses": [
+                "Goodbye! Stay healthy and keep working towards your goals!",
+                "See you later! Remember to stay active!",
+                "Take care! Don't forget to drink plenty of water!"
+            ]
+        },
+        {
+            "tag": "thanks",
+            "patterns": [
+                "thanks",
+                "thank you",
+                "that's helpful",
+                "thanks a lot",
+                "thank you so much",
+                "appreciate it",
+                "great help"
+            ],
+            "responses": [
+                "You're welcome! Let me know if you need anything else.",
+                "Happy to help! Any other questions?",
+                "Anytime! Feel free to ask more questions."
+            ]
+        },
+        {
+            "tag": "bmi_calculate",
+            "patterns": [
+                "calculate my bmi",
+                "what is my bmi",
+                "bmi calculator",
+                "check my bmi",
+                "find my bmi",
+                "tell me my bmi",
+                "i want to know my bmi",
+                "can you calculate bmi",
+                "what's my body mass index",
+                "compute my bmi",
+                "bmi check"
+            ],
+            "responses": [
+                "I can calculate your BMI. Please tell me your weight in kg and height in cm.",
+                "Sure! To calculate BMI, I need your weight (kg) and height (cm).",
+                "Let's calculate your BMI. What's your weight in kg and height in cm?"
+            ]
+        },
+        {
+            "tag": "diet_plan",
+            "patterns": [
+                "give me a diet plan",
+                "suggest a diet",
+                "what should i eat",
+                "diet recommendations",
+                "healthy eating plan",
+                "meal plan",
+                "nutrition advice",
+                "what food should i eat",
+                "diet advice",
+                "eating plan",
+                "food suggestions",
+                "healthy diet",
+                "diet tips"
+            ],
+            "responses": [
+                "I can suggest a personalized diet plan. First, tell me your goal - weight loss, weight gain, or maintenance?",
+                "Let me create a diet plan for you. What's your fitness goal?",
+                "I'd be happy to help with diet advice. Are you looking to lose weight, gain muscle, or maintain?"
+            ]
+        },
+        {
+            "tag": "workout_plan",
+            "patterns": [
+                "give me a workout plan",
+                "exercise routine",
+                "workout suggestions",
+                "fitness plan",
+                "exercise plan",
+                "gym routine",
+                "what exercises should i do",
+                "workout advice",
+                "training plan",
+                "fitness routine",
+                "exercise recommendations",
+                "home workout",
+                "gym workout"
+            ],
+            "responses": [
+                "I can create a workout plan for you. What's your goal - building muscle, losing fat, or staying fit?",
+                "Let me suggest some exercises. Are you a beginner, intermediate, or advanced?",
+                "I'll help with your workout routine. What's your main fitness goal?"
+            ]
+        },
+        {
+            "tag": "weight_loss",
+            "patterns": [
+                "i want to lose weight",
+                "help me lose weight",
+                "weight loss tips",
+                "how to lose weight",
+                "fat loss",
+                "reduce weight",
+                "burn fat",
+                "slim down",
+                "lose belly fat",
+                "cut weight",
+                "weight reduction"
+            ],
+            "responses": [
+                "Great goal! For weight loss, we need a combination of calorie deficit diet and cardio exercises.",
+                "I can help you lose weight. Let's start with understanding your current stats.",
+                "Weight loss requires consistency. I'll help you with diet and exercise plans."
+            ]
+        },
+        {
+            "tag": "weight_gain",
+            "patterns": [
+                "i want to gain weight",
+                "help me gain weight",
+                "weight gain tips",
+                "how to gain weight",
+                "bulk up",
+                "build mass",
+                "increase weight",
+                "gain muscle mass",
+                "put on weight",
+                "muscle building"
+            ],
+            "responses": [
+                "For weight gain, you need a calorie surplus and strength training.",
+                "I can help you gain healthy weight. Let me know your current stats.",
+                "Building mass requires proper nutrition and progressive overload training."
+            ]
+        },
+        {
+            "tag": "maintenance",
+            "patterns": [
+                "maintain my weight",
+                "stay fit",
+                "maintain fitness",
+                "keep current weight",
+                "maintenance diet",
+                "stay healthy",
+                "maintain physique",
+                "keep fit"
+            ],
+            "responses": [
+                "Maintenance is about balance. I'll help you stay at your current weight.",
+                "To maintain, you need to match your calorie intake with expenditure.",
+                "Great! Let's create a maintenance plan for you."
+            ]
+        },
+        {
+            "tag": "calories",
+            "patterns": [
+                "how many calories should i eat",
+                "calorie intake",
+                "daily calories",
+                "calorie requirement",
+                "how much to eat",
+                "calorie needs",
+                "calculate calories",
+                "caloric needs"
+            ],
+            "responses": [
+                "Your calorie needs depend on your age, weight, height, and activity level.",
+                "I can estimate your daily calorie requirement. Tell me your stats.",
+                "Calorie calculation requires your weight, height, age, and activity level."
+            ]
+        },
+        {
+            "tag": "set_goal",
+            "patterns": [
+                "my goal is",
+                "i want to",
+                "set my goal",
+                "my fitness goal",
+                "i'm trying to",
+                "help me to",
+                "i need to"
+            ],
+            "responses": [
+                "Got it! I've noted your goal. I'll personalize my recommendations accordingly.",
+                "Great! I'll remember this and tailor my advice to help you achieve it.",
+                "Perfect! Your goal is saved. Let's work towards it together!"
+            ]
+        },
+        {
+            "tag": "user_info",
+            "patterns": [
+                "my weight is",
+                "i weigh",
+                "my height is",
+                "i am tall",
+                "my age is",
+                "i am years old",
+                "i'm kg",
+                "i'm cm"
+            ],
+            "responses": [
+                "Thanks for sharing! I've saved your information.",
+                "Got it! This will help me give you better recommendations.",
+                "Perfect! I'll use this to personalize your plans."
+            ]
+        },
+        {
+            "tag": "water_intake",
+            "patterns": [
+                "how much water should i drink",
+                "daily water intake",
+                "water requirement",
+                "hydration tips",
+                "water consumption"
+            ],
+            "responses": [
+                "Generally, aim for 8-10 glasses (2-3 liters) of water daily.",
+                "Your water needs depend on your weight and activity. A good rule is 30-35ml per kg of body weight.",
+                "Stay hydrated! Most adults need about 2-3 liters of water per day."
+            ]
+        },
+        {
+            "tag": "protein_intake",
+            "patterns": [
+                "how much protein do i need",
+                "protein requirement",
+                "daily protein",
+                "protein intake",
+                "protein consumption"
+            ],
+            "responses": [
+                "Protein needs vary: 0.8g/kg for sedentary, 1.2-1.7g/kg for active individuals, and 1.6-2.2g/kg for muscle building.",
+                "For weight loss, aim for 1.2-1.5g protein per kg. For muscle gain, 1.6-2.2g per kg.",
+                "Protein is essential! I recommend 1.2-2g per kg depending on your goals."
+            ]
+        },
+        {
+            "tag": "about_bot",
+            "patterns": [
+                "who are you",
+                "what can you do",
+                "what are you",
+                "your capabilities",
+                "how can you help",
+                "what do you do"
+            ],
+            "responses": [
+                "I'm your diet and fitness assistant! I can help with BMI calculations, diet plans, workout routines, and personalized health advice.",
+                "I'm a fitness chatbot designed to help you with diet plans, workout routines, BMI calculations, and achieving your health goals.",
+                "I'm here to assist with your fitness journey - from calculating BMI to creating personalized diet and exercise plans!"
+            ]
+        },
+        {
+            "tag": "unknown",
+            "patterns": [],
+            "responses": [
+                "I'm not sure I understand. Could you rephrase that?",
+                "I didn't quite get that. Can you ask about diet, fitness, or BMI?",
+                "I'm specialized in diet and fitness. Could you ask something related to that?"
+            ]
+        }
+    ]
+}
