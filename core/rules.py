@@ -608,5 +608,204 @@ class RulesEngine:
                 return f"Great! I've set your goal to {goal_name}. I'll personalize my recommendations accordingly. Would you like a diet plan or workout plan?"
             return None
         
+        elif intent == 'progress':
+            return self.get_progress_report()
+        
+        elif intent == 'motivation':
+            return self.get_motivation()
+        
+        elif intent == 'help':
+            return self.get_help_menu()
+        
         # Return None to use default response from intents
         return None
+    
+    def get_progress_report(self) -> str:
+        """Generate a progress report based on stored user data."""
+        user_data = self.memory.get_user_data()
+        goal = self.memory.get_goal()
+        
+        report = "📈 **YOUR FITNESS PROFILE**\n\n"
+        
+        # User stats
+        stats_section = ""
+        if user_data.get('weight'):
+            w = user_data['weight']
+            weight_val = w['value'] if isinstance(w, dict) else w
+            stats_section += f"- **Weight:** {weight_val} kg\n"
+        
+        if user_data.get('height'):
+            h = user_data['height']
+            height_val = h['value'] if isinstance(h, dict) else h
+            stats_section += f"- **Height:** {height_val} cm\n"
+        
+        if user_data.get('age'):
+            stats_section += f"- **Age:** {user_data['age']} years\n"
+        
+        if user_data.get('activity_level'):
+            stats_section += f"- **Activity Level:** {user_data['activity_level'].replace('_', ' ').title()}\n"
+        
+        if stats_section:
+            report += "**Your Stats:**\n" + stats_section + "\n"
+        else:
+            report += "I don't have your stats yet. Tell me your weight, height, and age!\n\n"
+        
+        # Goal
+        if goal:
+            goal_names = {
+                'weight_loss': '🎯 Lose Weight',
+                'weight_gain': '🎯 Gain Weight/Muscle',
+                'maintenance': '🎯 Maintain Current Weight'
+            }
+            report += f"**Current Goal:** {goal_names.get(goal, goal)}\n\n"
+        else:
+            report += "**Current Goal:** Not set yet. Tell me your fitness goal!\n\n"
+        
+        # BMI if we have weight and height
+        if user_data.get('weight') and user_data.get('height'):
+            w = user_data['weight']
+            h = user_data['height']
+            weight_val = w['value'] if isinstance(w, dict) else w
+            height_val = h['value'] if isinstance(h, dict) else h
+            bmi_result = self.calculate_bmi(weight_val, height_val)
+            report += f"**BMI:** {bmi_result['bmi']} ({bmi_result['category']})\n\n"
+        
+        # Calorie info if we have all data
+        if user_data.get('weight') and user_data.get('height') and user_data.get('age'):
+            cal_info = self.get_calorie_recommendation(goal or 'maintenance')
+            if cal_info.get('success'):
+                report += f"**Daily Calorie Needs:**\n"
+                report += f"- BMR: {int(cal_info['bmr'])} cal\n"
+                report += f"- TDEE: {int(cal_info['tdee'])} cal\n"
+                report += f"- Target: {int(cal_info['target_calories'])} cal\n"
+        
+        report += "\n💪 Keep tracking your progress!"
+        return report
+    
+    def get_motivation(self) -> str:
+        """Get a motivational message with tips."""
+        try:
+            from .utils import HealthTips
+            tips = HealthTips()
+            quote = tips.get_motivational_quote()
+            tip = tips.get_random_tip()
+            
+            return f"""
+💪 **MOTIVATION BOOST**
+
+{quote}
+
+📝 **Tip of the moment:**
+{tip}
+
+Remember: Every step forward, no matter how small, is progress!
+"""
+        except Exception:
+            return """
+💪 **MOTIVATION BOOST**
+
+"The only bad workout is the one that didn't happen!"
+
+Remember: Every step forward, no matter how small, is progress. You've got this!
+"""
+    
+    def get_help_menu(self) -> str:
+        """Get comprehensive help menu."""
+        return """
+📚 **HOW I CAN HELP YOU**
+
+**Health Calculations:**
+- "Calculate my BMI" - Get your Body Mass Index
+- "How many calories should I eat" - Get calorie recommendations
+- "How much protein do I need" - Protein requirements
+
+**Diet & Nutrition:**
+- "Give me a diet plan" - Personalized meal plans
+- "Healthy breakfast ideas" - Meal suggestions
+- "Healthy snack ideas" - Smart snacking options
+
+**Fitness & Workouts:**
+- "Workout plan" - Exercise routines
+- "Home workout" - No-equipment exercises
+- "Cardio exercises" - Cardio recommendations
+- "Strength training tips" - Build muscle
+
+**Goals & Tracking:**
+- "I want to lose weight" - Weight loss guidance
+- "I want to gain weight" - Muscle building tips
+- "Show my progress" - View your profile
+
+**Other Topics:**
+- "Motivate me" - Get inspired
+- "Sleep advice" - Recovery tips
+- "Supplement advice" - Supplement info
+- "Stretching routine" - Flexibility exercises
+
+**Commands:**
+- `info` - View what I know about you
+- `reset` - Start fresh
+- `debug <msg>` - See intent analysis
+- `exit` - End conversation
+
+Just ask naturally - I understand many variations!
+"""
+    
+    def get_daily_greeting(self) -> str:
+        """Get a personalized daily greeting with tip."""
+        from datetime import datetime
+        
+        hour = datetime.now().hour
+        if hour < 12:
+            time_greeting = "Good morning"
+        elif hour < 17:
+            time_greeting = "Good afternoon"
+        else:
+            time_greeting = "Good evening"
+        
+        try:
+            from .utils import HealthTips
+            tips = HealthTips()
+            tip = tips.get_tip_of_the_day()
+            tip_section = f"\n\n📝 **Tip of the day:** {tip}"
+        except Exception:
+            tip_section = ""
+        
+        user_data = self.memory.get_user_data()
+        goal = self.memory.get_goal()
+        name = user_data.get('name')
+        
+        # Include name if available
+        name_part = f", {name}" if name else ""
+        
+        personalization = ""
+        if goal:
+            goal_messages = {
+                'weight_loss': "Let's keep working towards your weight loss goal!",
+                'weight_gain': "Ready to build some muscle today?",
+                'maintenance': "Let's maintain that healthy lifestyle!"
+            }
+            personalization = f" {goal_messages.get(goal, '')}"
+        
+        return f"{time_greeting}{name_part}! 👋{personalization}{tip_section}"
+    
+    def handle_intent(self, intent: str) -> str:
+        """
+        Handle an intent with a default response.
+        
+        Args:
+            intent: The detected intent string.
+            
+        Returns:
+            A default response string for the intent.
+        """
+        # Default responses for various intents
+        responses = {
+            'greeting': "Hello! How can I help you with your fitness and diet goals today?",
+            'goodbye': "Goodbye! Take care and stay healthy!",
+            'thanks': "You're welcome! Let me know if you need anything else.",
+            'help': self.get_help_menu(),
+            'motivation': self.get_motivation(),
+            'unknown': "I'm not sure I understand. Try asking about diet plans, workouts, BMI, or calories.",
+        }
+        
+        return responses.get(intent, responses['unknown'])

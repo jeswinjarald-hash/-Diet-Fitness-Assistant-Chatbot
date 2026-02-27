@@ -3,75 +3,50 @@
         {
             "tag": "greeting",
             "patterns": [
-                "hello",
-                "hi",
-                "hey",
-                "good morning",
-                "good afternoon",
-                "good evening",
-                "hi there",
-                "hello there",
-                "greetings",
-                "what's up",
-                "howdy"
+                "hello", "hi", "hey", "good morning", "good afternoon", "good evening",
+                "hi there", "hello there", "greetings", "what's up", "howdy", "yo",
+                "hiya", "hey there", "morning", "evening"
             ],
             "responses": [
                 "Hello! I'm your diet and fitness assistant. How can I help you today?",
                 "Hi there! Ready to help you with your fitness goals!",
-                "Hey! What would you like to know about diet or fitness?"
+                "Hey! What would you like to know about diet or fitness?",
+                "Hello! Let's work on your health together. What can I do for you?"
             ]
         },
         {
             "tag": "goodbye",
             "patterns": [
-                "bye",
-                "goodbye",
-                "see you",
-                "see you later",
-                "take care",
-                "exit",
-                "quit",
-                "close",
-                "end",
-                "stop"
+                "bye", "goodbye", "see you", "see you later", "take care", "exit",
+                "quit", "close", "end", "stop", "gotta go", "catch you later",
+                "i'm leaving", "until next time"
             ],
             "responses": [
                 "Goodbye! Stay healthy and keep working towards your goals!",
-                "See you later! Remember to stay active!",
-                "Take care! Don't forget to drink plenty of water!"
+                "See you later! Remember to stay active and eat well!",
+                "Take care! Don't forget to drink plenty of water!",
+                "Bye! Keep up the great work on your fitness journey!"
             ]
         },
         {
             "tag": "thanks",
             "patterns": [
-                "thanks",
-                "thank you",
-                "that's helpful",
-                "thanks a lot",
-                "thank you so much",
-                "appreciate it",
-                "great help"
+                "thanks", "thank you", "that's helpful", "thanks a lot", "thank you so much",
+                "appreciate it", "great help", "thanks for the help", "much appreciated"
             ],
             "responses": [
                 "You're welcome! Let me know if you need anything else.",
                 "Happy to help! Any other questions?",
-                "Anytime! Feel free to ask more questions."
+                "Anytime! Feel free to ask more questions.",
+                "Glad I could help! What else can I do for you?"
             ]
         },
         {
             "tag": "bmi_calculate",
             "patterns": [
-                "calculate my bmi",
-                "what is my bmi",
-                "bmi calculator",
-                "check my bmi",
-                "find my bmi",
-                "tell me my bmi",
-                "i want to know my bmi",
-                "can you calculate bmi",
-                "what's my body mass index",
-                "compute my bmi",
-                "bmi check"
+                "calculate my bmi", "what is my bmi", "bmi calculator", "check my bmi",
+                "find my bmi", "tell me my bmi", "i want to know my bmi", "compute my bmi",
+                "what's my body mass index", "bmi check", "show my bmi", "determine my bmi"
             ],
             "responses": [
                 "I can calculate your BMI. Please tell me your weight in kg and height in cm.",
@@ -82,19 +57,10 @@
         {
             "tag": "diet_plan",
             "patterns": [
-                "give me a diet plan",
-                "suggest a diet",
-                "what should i eat",
-                "diet recommendations",
-                "healthy eating plan",
-                "meal plan",
-                "nutrition advice",
-                "what food should i eat",
-                "diet advice",
-                "eating plan",
-                "food suggestions",
-                "healthy diet",
-                "diet tips"
+                "give me a diet plan", "suggest a diet", "what should i eat", "diet recommendations",
+                "healthy eating plan", "meal plan", "nutrition advice", "what food should i eat",
+                "diet advice", "eating plan", "food suggestions", "healthy diet", "diet tips",
+                "create a meal plan", "what to eat today", "daily diet", "weekly meal plan"
             ],
             "responses": [
                 "I can suggest a personalized diet plan. First, tell me your goal - weight loss, weight gain, or maintenance?",
@@ -105,19 +71,10 @@
         {
             "tag": "workout_plan",
             "patterns": [
-                "give me a workout plan",
-                "exercise routine",
-                "workout suggestions",
-                "fitness plan",
-                "exercise plan",
-                "gym routine",
-                "what exercises should i do",
-                "workout advice",
-                "training plan",
-                "fitness routine",
-                "exercise recommendations",
-                "home workout",
-                "gym workout"
+                "give me a workout plan", "exercise routine", "workout suggestions", "fitness plan",
+                "exercise plan", "gym routine", "what exercises should i do", "workout advice",
+                "training plan", "fitness routine", "exercise recommendations", "home workout",
+                "gym workout", "strength training routine", "cardio routine", "weekly workout"
             ],
             "responses": [
                 "I can create a workout plan for you. What's your goal - building muscle, losing fat, or staying fit?",
@@ -128,17 +85,9 @@
         {
             "tag": "weight_loss",
             "patterns": [
-                "i want to lose weight",
-                "help me lose weight",
-                "weight loss tips",
-                "how to lose weight",
-                "fat loss",
-                "reduce weight",
-                "burn fat",
-                "slim down",
-                "lose belly fat",
-                "cut weight",
-                "weight reduction"
+                "i want to lose weight", "help me lose weight", "weight loss tips", "how to lose weight",
+                "fat loss", "reduce weight", "burn fat", "slim down", "lose belly fat", "cut weight",
+                "weight reduction", "lose body fat", "get lean", "shred fat", "drop weight"
             ],
             "responses": [
                 "Great goal! For weight loss, we need a combination of calorie deficit diet and cardio exercises.",
@@ -149,16 +98,9 @@
         {
             "tag": "weight_gain",
             "patterns": [
-                "i want to gain weight",
-                "help me gain weight",
-                "weight gain tips",
-                "how to gain weight",
-                "bulk up",
-                "build mass",
-                "increase weight",
-                "gain muscle mass",
-                "put on weight",
-                "muscle building"
+                "i want to gain weight", "help me gain weight", "weight gain tips", "how to gain weight",
+                "bulk up", "build mass", "increase weight", "gain muscle mass", "put on weight",
+                "muscle building", "how to bulk", "gain size", "add muscle", "get bigger"
             ],
             "responses": [
                 "For weight gain, you need a calorie surplus and strength training.",
@@ -169,14 +111,8 @@
         {
             "tag": "maintenance",
             "patterns": [
-                "maintain my weight",
-                "stay fit",
-                "maintain fitness",
-                "keep current weight",
-                "maintenance diet",
-                "stay healthy",
-                "maintain physique",
-                "keep fit"
+                "maintain my weight", "stay fit", "maintain fitness", "keep current weight",
+                "maintenance diet", "stay healthy", "maintain physique", "keep fit", "stay in shape"
             ],
             "responses": [
                 "Maintenance is about balance. I'll help you stay at your current weight.",
@@ -187,14 +123,9 @@
         {
             "tag": "calories",
             "patterns": [
-                "how many calories should i eat",
-                "calorie intake",
-                "daily calories",
-                "calorie requirement",
-                "how much to eat",
-                "calorie needs",
-                "calculate calories",
-                "caloric needs"
+                "how many calories should i eat", "calorie intake", "daily calories", "calorie requirement",
+                "how much to eat", "calorie needs", "calculate calories", "caloric needs",
+                "how many calories do i need", "calorie calculation", "my daily calorie"
             ],
             "responses": [
                 "Your calorie needs depend on your age, weight, height, and activity level.",
@@ -205,13 +136,8 @@
         {
             "tag": "set_goal",
             "patterns": [
-                "my goal is",
-                "i want to",
-                "set my goal",
-                "my fitness goal",
-                "i'm trying to",
-                "help me to",
-                "i need to"
+                "my goal is", "i want to", "set my goal", "my fitness goal",
+                "i'm trying to", "help me to", "i need to", "my target is"
             ],
             "responses": [
                 "Got it! I've noted your goal. I'll personalize my recommendations accordingly.",
@@ -222,14 +148,8 @@
         {
             "tag": "user_info",
             "patterns": [
-                "my weight is",
-                "i weigh",
-                "my height is",
-                "i am tall",
-                "my age is",
-                "i am years old",
-                "i'm kg",
-                "i'm cm"
+                "my weight is", "i weigh", "my height is", "i am tall", "my age is",
+                "i am years old", "i'm kg", "i'm cm", "i am kg", "i am cm tall"
             ],
             "responses": [
                 "Thanks for sharing! I've saved your information.",
@@ -240,11 +160,9 @@
         {
             "tag": "water_intake",
             "patterns": [
-                "how much water should i drink",
-                "daily water intake",
-                "water requirement",
-                "hydration tips",
-                "water consumption"
+                "how much water should i drink", "daily water intake", "water requirement",
+                "hydration tips", "water consumption", "how much water", "water per day",
+                "hydration advice", "drinking water", "stay hydrated"
             ],
             "responses": [
                 "Generally, aim for 8-10 glasses (2-3 liters) of water daily.",
@@ -255,11 +173,9 @@
         {
             "tag": "protein_intake",
             "patterns": [
-                "how much protein do i need",
-                "protein requirement",
-                "daily protein",
-                "protein intake",
-                "protein consumption"
+                "how much protein do i need", "protein requirement", "daily protein",
+                "protein intake", "protein consumption", "protein per day",
+                "how much protein should i eat", "protein needs"
             ],
             "responses": [
                 "Protein needs vary: 0.8g/kg for sedentary, 1.2-1.7g/kg for active individuals, and 1.6-2.2g/kg for muscle building.",
@@ -270,12 +186,8 @@
         {
             "tag": "about_bot",
             "patterns": [
-                "who are you",
-                "what can you do",
-                "what are you",
-                "your capabilities",
-                "how can you help",
-                "what do you do"
+                "who are you", "what can you do", "what are you", "your capabilities",
+                "how can you help", "what do you do", "tell me about yourself"
             ],
             "responses": [
                 "I'm your diet and fitness assistant! I can help with BMI calculations, diet plans, workout routines, and personalized health advice.",
@@ -284,12 +196,315 @@
             ]
         },
         {
+            "tag": "motivation",
+            "patterns": [
+                "motivate me", "i need motivation", "give me motivation", "inspire me",
+                "i'm feeling lazy", "don't feel like working out", "need some inspiration",
+                "boost my motivation", "feeling unmotivated", "help me stay motivated"
+            ],
+            "responses": [
+                "Remember: The only bad workout is the one that didn't happen! You've got this!",
+                "Every step counts! Even small progress is still progress. Keep going!",
+                "Your future self will thank you for not giving up today. Let's do this!",
+                "Champions aren't made in the gym. Champions are made from the will within!",
+                "The pain you feel today will be the strength you feel tomorrow. Push through!"
+            ]
+        },
+        {
+            "tag": "progress",
+            "patterns": [
+                "track my progress", "show my progress", "how am i doing", "my fitness progress",
+                "check my progress", "progress report", "how far have i come", "show my stats"
+            ],
+            "responses": [
+                "Let me show you what I know about your fitness journey so far.",
+                "Here's your progress report based on the information you've shared.",
+                "Let's review your fitness stats and see how you're doing!"
+            ]
+        },
+        {
+            "tag": "sleep",
+            "patterns": [
+                "how much sleep do i need", "sleep advice", "sleep tips", "improve my sleep",
+                "sleep for fitness", "rest and recovery", "sleep recommendations", "better sleep"
+            ],
+            "responses": [
+                "Adults need 7-9 hours of quality sleep for optimal recovery and fitness gains.",
+                "Sleep is crucial for muscle recovery! Aim for 7-9 hours and maintain a consistent sleep schedule.",
+                "Good sleep improves performance and recovery. Try to sleep 7-9 hours at the same time each night."
+            ]
+        },
+        {
+            "tag": "supplements",
+            "patterns": [
+                "what supplements should i take", "supplement advice", "do i need supplements",
+                "protein powder", "creatine", "pre workout", "vitamin supplements", "fitness supplements"
+            ],
+            "responses": [
+                "Basic supplements to consider: Protein powder for convenience, Creatine for strength, Vitamin D if deficient. Always prioritize whole foods first!",
+                "Focus on nutrition first! If needed: Whey protein for muscle building, fish oil for health, and a multivitamin as insurance.",
+                "Supplements are supplementary! Ensure you have a solid diet first. Protein powder and creatine have the most research backing them."
+            ]
+        },
+        {
+            "tag": "stretching",
+            "patterns": [
+                "stretching routine", "should i stretch", "flexibility exercises", "how to stretch",
+                "pre workout stretch", "post workout stretch", "improve flexibility"
+            ],
+            "responses": [
+                "Dynamic stretching before workouts, static stretching after! Hold each stretch for 20-30 seconds.",
+                "Flexibility is key! Do dynamic stretches (leg swings, arm circles) before exercise, static stretches after.",
+                "Stretch daily for better flexibility. Focus on major muscle groups: hamstrings, quads, hip flexors, shoulders, and back."
+            ]
+        },
+        {
+            "tag": "injury_prevention",
+            "patterns": [
+                "how to prevent injuries", "injury prevention tips", "avoid getting hurt",
+                "workout safely", "prevent muscle injury", "safe exercise"
+            ],
+            "responses": [
+                "Always warm up, use proper form, progress gradually, listen to your body, and don't skip rest days!",
+                "Injury prevention tips: Warm up 5-10 mins, start light, focus on form over weight, stay hydrated, and rest adequately.",
+                "To stay injury-free: proper warm-up, correct form, gradual progression, adequate rest, and don't ignore pain signals."
+            ]
+        },
+        {
+            "tag": "cheat_meal",
+            "patterns": [
+                "can i have a cheat meal", "cheat day advice", "is it okay to cheat",
+                "cheat meal tips", "should i have cheat meals", "eating junk food"
+            ],
+            "responses": [
+                "Occasional treats are fine! The 80/20 rule works well - eat healthy 80% of the time. One cheat meal won't ruin progress.",
+                "Cheat meals can actually help mentally! Just don't let one meal become a cheat week. Enjoy in moderation.",
+                "Yes, you can have treats! They help with diet adherence. Just plan them and get back on track the next meal."
+            ]
+        },
+        {
+            "tag": "meal_timing",
+            "patterns": [
+                "when should i eat", "best time to eat", "meal timing", "eating schedule",
+                "should i eat before workout", "post workout meal", "pre workout food"
+            ],
+            "responses": [
+                "Eat a balanced meal 2-3 hours before workout, and protein-rich food within 2 hours after. Meal frequency matters less than total intake.",
+                "Pre-workout: carbs + protein 2-3 hrs before. Post-workout: protein + carbs within 2 hrs. Listen to your body's hunger cues!",
+                "Timing is less important than consistency. Focus on total daily intake. If training fasted feels okay, that's fine too!"
+            ]
+        },
+        {
+            "tag": "cardio",
+            "patterns": [
+                "cardio exercises", "best cardio", "how much cardio", "cardio for fat loss",
+                "running tips", "cardio advice", "aerobic exercise", "cardio routine"
+            ],
+            "responses": [
+                "For fat loss: 150-300 mins/week of moderate cardio or 75-150 mins of intense cardio. Mix HIIT and steady-state!",
+                "Great cardio options: Running, cycling, swimming, jump rope, HIIT. Start with 20-30 mins, 3-4 times per week.",
+                "Cardio benefits heart health and burns calories. Aim for 3-5 sessions per week. HIIT is time-efficient!"
+            ]
+        },
+        {
+            "tag": "strength_training",
+            "patterns": [
+                "strength training tips", "how to build strength", "weight lifting advice",
+                "strength exercises", "resistance training", "how to get stronger"
+            ],
+            "responses": [
+                "Focus on compound movements: Squat, Deadlift, Bench Press, Rows, Overhead Press. Progressive overload is key!",
+                "For strength: lift heavy (4-6 reps), rest 3-5 mins between sets, train each muscle group 2x/week.",
+                "Build strength with progressive overload - gradually increase weight, reps, or sets over time."
+            ]
+        },
+        {
+            "tag": "abs_core",
+            "patterns": [
+                "how to get abs", "core exercises", "six pack abs", "ab workout",
+                "stomach exercises", "flat stomach", "core training", "visible abs"
+            ],
+            "responses": [
+                "Abs are made in the kitchen! Low body fat reveals abs. Train core 2-3x/week with planks, crunches, leg raises.",
+                "For visible abs: reduce body fat through diet + cardio. Strengthen core with planks, dead bugs, and cable crunches.",
+                "Core exercises: Planks, Russian twists, leg raises, bicycle crunches. But remember - diet is 80% of getting visible abs!"
+            ]
+        },
+        {
+            "tag": "healthy_snacks",
+            "patterns": [
+                "healthy snack ideas", "what snacks can i eat", "low calorie snacks",
+                "snack suggestions", "healthy munchies", "diet snacks", "good snacks"
+            ],
+            "responses": [
+                "Great snacks: Greek yogurt, nuts (handful), fruits, veggies with hummus, boiled eggs, protein bars, cottage cheese.",
+                "Try: Apple with peanut butter, carrots and hummus, mixed nuts, Greek yogurt with berries, or a protein shake!",
+                "Healthy snacks: Air-popped popcorn, edamame, cheese sticks, rice cakes, dark chocolate (small piece), fruit salad."
+            ]
+        },
+        {
+            "tag": "vegetarian_diet",
+            "patterns": [
+                "vegetarian diet plan", "protein for vegetarians", "vegetarian fitness",
+                "plant based diet", "vegan protein", "meatless diet", "vegetarian meal ideas"
+            ],
+            "responses": [
+                "Vegetarian proteins: Lentils, chickpeas, tofu, tempeh, paneer, Greek yogurt, eggs, quinoa. Combine legumes + grains for complete protein!",
+                "Plant-based protein sources: Beans, lentils, tofu, seitan, nuts, seeds, dairy, eggs. You can absolutely build muscle vegetarian!",
+                "Great veggie options: Dal, paneer, soy products, legumes, quinoa, Greek yogurt. Aim for variety to get all amino acids."
+            ]
+        },
+        {
+            "tag": "breakfast",
+            "patterns": [
+                "healthy breakfast ideas", "what should i eat for breakfast", "breakfast suggestions",
+                "morning meal", "best breakfast", "breakfast for weight loss", "protein breakfast"
+            ],
+            "responses": [
+                "Great breakfasts: Oatmeal with fruits and nuts, eggs with whole grain toast, Greek yogurt parfait, protein smoothie!",
+                "Healthy breakfast ideas: Scrambled eggs with veggies, overnight oats, avocado toast with eggs, or a protein smoothie bowl.",
+                "Start your day right: Eggs (any style), oatmeal with berries, whole grain toast with nut butter, or cottage cheese with fruit."
+            ]
+        },
+        {
+            "tag": "dinner",
+            "patterns": [
+                "healthy dinner ideas", "what should i eat for dinner", "dinner suggestions",
+                "evening meal", "light dinner", "dinner for weight loss"
+            ],
+            "responses": [
+                "Dinner ideas: Grilled chicken/fish with veggies, stir-fry with tofu, lentil soup, salad with lean protein, or quinoa bowls!",
+                "Keep dinner balanced: 1/2 plate vegetables, 1/4 lean protein, 1/4 complex carbs. Try baked salmon with roasted veggies!",
+                "Light dinner options: Grilled fish, chicken salad, vegetable stir-fry, soup with whole grain bread, or an omelet with veggies."
+            ]
+        },
+        {
+            "tag": "stress",
+            "patterns": [
+                "stress and weight gain", "stress eating", "how to manage stress",
+                "stress affects fitness", "stress tips", "reduce stress", "cortisol"
+            ],
+            "responses": [
+                "Chronic stress raises cortisol, increasing appetite and fat storage. Try meditation, deep breathing, yoga, or regular exercise!",
+                "Manage stress: Regular exercise, adequate sleep, meditation, deep breathing, and limiting caffeine/alcohol help a lot.",
+                "Stress impacts fitness! Combat it with: 7-9 hrs sleep, regular exercise, meditation, time in nature, and social connections."
+            ]
+        },
+        {
+            "tag": "plateau",
+            "patterns": [
+                "weight loss plateau", "not losing weight", "stuck at same weight",
+                "hit a plateau", "progress stopped", "not seeing results"
+            ],
+            "responses": [
+                "Plateaus are normal! Try: recalculating calories, changing workout routine, increasing protein, checking sleep/stress, or taking a diet break.",
+                "Break through plateaus: Try HIIT, increase protein, ensure adequate sleep, reduce stress, or try a refeed day.",
+                "Plateaus happen! Solutions: Change your workout, try intermittent fasting, increase NEAT (daily movement), or reassess portion sizes."
+            ]
+        },
+        {
+            "tag": "beginner_workout",
+            "patterns": [
+                "workout for beginners", "i'm new to exercise", "beginner fitness",
+                "starting to workout", "first time gym", "new to fitness", "how to start exercising"
+            ],
+            "responses": [
+                "Start with 3 days/week: Full body workouts with basic movements. Focus on form over weight. Include walking on off days!",
+                "Beginner plan: Start with bodyweight exercises - squats, push-ups, lunges, planks. 3 sets of 10-15 reps. Consistency beats intensity!",
+                "Welcome to fitness! Start slow: 20-30 min sessions, 3x/week. Mix cardio and basic strength. Progress gradually and enjoy the journey!"
+            ]
+        },
+        {
+            "tag": "home_workout",
+            "patterns": [
+                "workout at home", "home exercises", "no gym workout", "exercise without equipment",
+                "bodyweight exercises", "workout without gym", "home fitness"
+            ],
+            "responses": [
+                "Great home exercises: Push-ups, squats, lunges, planks, burpees, mountain climbers, jumping jacks. No equipment needed!",
+                "Home workout plan: Circuit of squats, push-ups, lunges, plank, burpees - 3 rounds, 10-15 reps each. Add resistance bands if available!",
+                "Effective home training: Bodyweight squats, push-up variations, lunges, glute bridges, planks, and HIIT cardio. Results guaranteed!"
+            ]
+        },
+        {
+            "tag": "weight_check",
+            "patterns": [
+                "how often should i weigh", "when to check weight", "daily weigh in",
+                "weighing frequency", "scale advice"
+            ],
+            "responses": [
+                "Weigh yourself weekly, same time, same conditions. Daily weight fluctuates due to water, food, etc. Focus on the weekly trend!",
+                "Once a week is enough! Morning, after bathroom, before eating. Don't stress daily fluctuations - track the trend.",
+                "Weekly weigh-ins are best. Use the same scale, same time. Consider also tracking measurements and progress photos!"
+            ]
+        },
+        {
+            "tag": "ideal_weight",
+            "patterns": [
+                "what is my ideal weight", "healthy weight for my height", "target weight",
+                "should i weigh", "normal weight range"
+            ],
+            "responses": [
+                "Ideal weight varies by height, muscle mass, and body composition. BMI 18.5-24.9 is generally healthy, but it's not perfect for everyone.",
+                "There's no single 'ideal' - it depends on your frame, muscle mass, and how you feel. Focus on health markers over a number!",
+                "Rather than a number, aim for: healthy BMI range, good energy, clothes fitting well, and positive health markers."
+            ]
+        },
+        {
+            "tag": "intermittent_fasting",
+            "patterns": [
+                "intermittent fasting", "should i try fasting", "16 8 fasting",
+                "fasting for weight loss", "fasting tips", "how to fast"
+            ],
+            "responses": [
+                "Intermittent fasting (like 16:8) can help with calorie control. It's a tool, not magic. If it fits your lifestyle, try it!",
+                "IF works for some people. Start with 12-hour fasts and gradually extend. Stay hydrated and eat nutritious meals in your eating window.",
+                "Fasting is about meal timing, not starvation. Popular methods: 16:8 (fast 16 hrs), 5:2 (eat normally 5 days, restrict 2). Listen to your body!"
+            ]
+        },
+        {
+            "tag": "alcohol",
+            "patterns": [
+                "can i drink alcohol", "alcohol and fitness", "drinking and weight loss",
+                "beer belly", "alcohol calories", "wine while dieting"
+            ],
+            "responses": [
+                "Alcohol has 7 cal/gram with no nutritional value. Moderate drinking (1-2 drinks occasionally) won't ruin progress, but limit it for best results.",
+                "Alcohol can slow fat loss and muscle recovery. If you drink, choose lower-calorie options and account for the calories.",
+                "Occasional drinks are fine! Tips: Choose light beer, spirits with zero-cal mixers, or dry wine. Avoid sugary cocktails. Moderation is key!"
+            ]
+        },
+        {
+            "tag": "recovery",
+            "patterns": [
+                "muscle recovery tips", "how to recover faster", "rest day advice",
+                "post workout recovery", "sore muscles", "rest and recovery"
+            ],
+            "responses": [
+                "Recovery tips: Get 7-9 hrs sleep, eat protein after workouts, stay hydrated, do light stretching, and take rest days!",
+                "For faster recovery: Sleep well, eat enough protein (1.6-2g/kg), stay hydrated, try foam rolling, and don't overtrain.",
+                "Muscles grow during rest, not in the gym! Prioritize sleep, nutrition, hydration, and give muscle groups 48-72 hrs between intense sessions."
+            ]
+        },
+        {
+            "tag": "help",
+            "patterns": [
+                "help", "help me", "what can i ask", "show commands", "available options",
+                "how to use", "menu", "options", "what can you help with"
+            ],
+            "responses": [
+                "I can help with: BMI calculation, diet plans, workout routines, calorie needs, nutrition advice, and fitness tips. Just ask!",
+                "Ask me about: Your BMI, diet plans, workout routines, calories, protein needs, weight loss/gain tips, or general fitness advice!",
+                "I'm here to help! Try: 'Calculate my BMI', 'Diet plan for weight loss', 'Workout routine', 'Calorie needs', or 'Motivate me'!"
+            ]
+        },
+        {
             "tag": "unknown",
             "patterns": [],
             "responses": [
-                "I'm not sure I understand. Could you rephrase that?",
-                "I didn't quite get that. Can you ask about diet, fitness, or BMI?",
-                "I'm specialized in diet and fitness. Could you ask something related to that?"
+                "I'm not sure I understand. Could you rephrase that? I can help with diet, fitness, BMI, and workout advice.",
+                "I didn't quite get that. Try asking about diet plans, workouts, BMI, or fitness tips!",
+                "I'm specialized in diet and fitness. Could you ask something related to that? Type 'help' for options!"
             ]
         }
     ]

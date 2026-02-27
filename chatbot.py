@@ -1,33 +1,41 @@
 """
 Chatbot Controller Module
 Main controller that integrates classifier, entity extraction, rules engine, and memory.
+Enhanced with streak tracking, statistics, and better interactivity.
 """
 
 import os
-from typing import Tuple
+from typing import Tuple, Optional
 
 from nlp.classifier import IntentClassifier
 from nlp.entities import EntityExtractor
 from core.rules import RulesEngine
 from core.memory import ConversationMemory
+from core.utils import HealthTips, FitnessCalculator, FoodDatabase
 
 
-class DietFitnessChatbot:
+class DietFitnessBot:
     """
     Main chatbot controller that integrates all components:
     - Intent classification
     - Entity extraction
     - Rule-based reasoning
     - Conversation memory
+    - Health tips and motivation
+    - Fitness calculations
     """
     
-    def __init__(self, model_path: str = None):
+    def __init__(self, model_path: str = None, silent: bool = False):
         """
         Initialize the chatbot with all components.
         
         Args:
             model_path: Path to the trained intent classifier model.
+            silent: If True, suppress initialization messages.
         """
+        self._silent = silent
+        self._log("Initializing Diet & Fitness Chatbot...")
+        
         # Get base directory
         self.base_dir = os.path.dirname(os.path.abspath(__file__))
         
@@ -35,38 +43,57 @@ class DietFitnessChatbot:
         if model_path is None:
             model_path = os.path.join(self.base_dir, 'models', 'intent_classifier.pkl')
         
-        # Initialize components
-        print("Initializing Diet & Fitness Chatbot...")
-        
         # Initialize conversation memory
-        self.memory = ConversationMemory()
+        self.memory = ConversationMemory(data_dir=self.base_dir)
+        self._log("  - Memory system initialized")
         
         # Initialize entity extractor
-        print("  - Loading entity extractor (spaCy)...")
         self.entity_extractor = EntityExtractor()
+        self._log("  - Entity extractor loaded")
         
         # Initialize rules engine
         self.rules_engine = RulesEngine(self.memory)
+        self._log("  - Rules engine loaded")
+        
+        # Initialize utilities
+        self.health_tips = HealthTips()
+        self.fitness_calc = FitnessCalculator()
+        self.food_db = FoodDatabase()
+        self._log("  - Utilities loaded")
         
         # Initialize intent classifier
-        print("  - Loading intent classifier...")
         self.classifier = IntentClassifier()
         
         if os.path.exists(model_path):
             self.classifier.load_model(model_path)
-            print("  - Model loaded successfully!")
+            self._log("  - Intent classifier loaded")
         else:
-            print(f"  - Warning: Model not found at {model_path}")
-            print("  - Please train the model first using: python train/train_classifier.py")
+            self._log(f"  - Warning: Model not found at {model_path}")
             # Try to train on the fly
             intents_path = os.path.join(self.base_dir, 'data', 'intents.json')
             if os.path.exists(intents_path):
-                print("  - Training model on the fly...")
+                self._log("  - Training model on the fly...")
                 self.classifier.train(intents_path)
                 self.classifier.save_model(model_path)
-                print("  - Model trained and saved!")
+                self._log("  - Model trained and saved!")
         
-        print("Chatbot initialized successfully!\n")
+        # Update streak on startup
+        streak_result = self.memory.update_streak()
+        self._process_streak_result(streak_result)
+        
+        self._log("Chatbot initialized successfully!\n")
+    
+    def _log(self, message: str) -> None:
+        """Print log message if not silent."""
+        if not self._silent:
+            print(message)
+    
+    def _process_streak_result(self, result: dict) -> None:
+        """Process streak update result for achievements."""
+        if result.get('new_achievements'):
+            for ach in result['new_achievements']:
+                self._log(f"\n🎉 Achievement Unlocked: {ach['title']}")
+                self._log(f"   {ach['description']}")
     
     def process_message(self, user_message: str) -> str:
         """
@@ -87,92 +114,186 @@ class DietFitnessChatbot:
         # Step 1: Extract entities from message
         entities = self.entity_extractor.extract_entities(user_message)
         
-        # Step 2: Classify intent
+        # Step 2: Update memory with extracted entities
+        self._update_memory_from_entities(entities)
+        
+        # Step 3: Classify intent
         intent, confidence = self.classifier.predict(user_message)
         
-        # Step 3: Try to get personalized response from rules engine
-        personalized_response = self.rules_engine.get_personalized_response(intent, entities)
+        # Step 4: Update statistics
+        self.memory.update_stats(intent)
         
-        if personalized_response:
-            response = personalized_response
-        else:
-            # Use default response from intents
-            response = self.classifier.get_response(intent)
+        # Step 5: Generate response
+        response = self._generate_response(intent, entities, confidence)
         
-        # Step 4: Store in conversation history
+        # Step 6: Store in conversation history
         self.memory.add_to_history(user_message, response, intent, entities)
         
         return response
     
-    def get_intent_confidence(self, user_message: str) -> Tuple[str, float]:
-        """
-        Get intent and confidence for a message (for debugging).
+    def _update_memory_from_entities(self, entities: dict) -> None:
+        """Update memory with extracted entities."""
+        if 'weight' in entities:
+            self.memory.update_user_data('weight', entities['weight'])
+        if 'height' in entities:
+            self.memory.update_user_data('height', entities['height'])
+        if 'age' in entities:
+            self.memory.update_user_data('age', entities['age'])
+        if 'gender' in entities:
+            self.memory.update_user_data('gender', entities['gender'])
+        if 'activity_level' in entities:
+            self.memory.update_user_data('activity_level', entities['activity_level'])
+        if 'goal' in entities:
+            self.memory.set_goal(entities['goal'])
+    
+    def _generate_response(self, intent: str, entities: dict, confidence: float) -> str:
+        """Generate appropriate response based on intent and entities."""
+        # Handle special intents
+        if intent == 'motivation':
+            return self.rules_engine.get_motivation()
         
-        Args:
-            user_message: Input message.
-            
-        Returns:
-            Tuple of (intent, confidence).
-        """
+        if intent == 'progress':
+            return self.rules_engine.get_progress_report()
+        
+        if intent == 'help':
+            return self.rules_engine.get_help_menu()
+        
+        # Try to get personalized response from rules engine
+        personalized_response = self.rules_engine.get_personalized_response(intent, entities)
+        
+        if personalized_response:
+            return personalized_response
+        
+        # Handle specific intents that need special processing
+        special_response = self._handle_special_intents(intent, entities)
+        if special_response:
+            return special_response
+        
+        # Use default response from classifier
+        return self.rules_engine.handle_intent(intent)
+    
+    def _handle_special_intents(self, intent: str, entities: dict) -> Optional[str]:
+        """Handle intents that need special processing."""
+        # Food lookup
+        if intent == 'food_info' and 'food' in entities:
+            food_name = entities['food']
+            info = self.food_db.get_nutrition(food_name)
+            if info:
+                return (f"📊 {food_name.title()} (per 100g):\n"
+                       f"  Calories: {info['calories']} kcal\n"
+                       f"  Protein: {info['protein']}g\n"
+                       f"  Carbs: {info['carbs']}g\n"
+                       f"  Fat: {info['fat']}g")
+        
+        # High protein foods
+        if intent == 'healthy_snacks' or 'protein' in str(entities).lower():
+            foods = self.food_db.get_high_protein_foods()[:5]
+            return "🥩 High protein foods: " + ", ".join(foods)
+        
+        return None
+    
+    def get_welcome_message(self) -> str:
+        """Get personalized welcome message."""
+        greeting = self.rules_engine.get_daily_greeting()
+        streak_msg = self.memory.get_streak_message()
+        tip = self.health_tips.get_tip_of_the_day()
+        
+        return f"{greeting}\n\n{streak_msg}\n\n💡 Tip of the day: {tip}"
+    
+    def get_memory(self) -> ConversationMemory:
+        """Get memory instance."""
+        return self.memory
+    
+    def get_intent_confidence(self, user_message: str) -> Tuple[str, float]:
+        """Get intent and confidence for a message."""
         return self.classifier.predict(user_message)
     
     def get_entities(self, user_message: str) -> dict:
-        """
-        Get extracted entities from a message (for debugging).
-        
-        Args:
-            user_message: Input message.
-            
-        Returns:
-            Dictionary of extracted entities.
-        """
+        """Get extracted entities from a message."""
         return self.entity_extractor.extract_entities(user_message)
     
     def get_user_summary(self) -> str:
-        """
-        Get summary of stored user information.
-        
-        Returns:
-            Summary string.
-        """
+        """Get summary of stored user information."""
         return self.memory.get_summary()
     
-    def reset_conversation(self) -> None:
+    def get_stats(self) -> str:
+        """Get session statistics."""
+        return self.memory.get_stats_summary()
+    
+    def get_achievements(self) -> str:
+        """Get achievements display."""
+        return self.memory.get_achievements_display()
+    
+    def save_progress(self) -> bool:
+        """Save user progress and data."""
+        return self.memory.save_data()
+    
+    def reset(self) -> None:
         """Reset conversation memory."""
         self.memory.reset()
-        print("Conversation memory reset.")
+
+
+# Keep backward compatibility
+DietFitnessChatbot = DietFitnessBot
 
 
 def run_cli_chatbot():
     """
-    Run the chatbot in CLI mode.
-    Loops until user exits.
+    Run the chatbot in CLI mode with enhanced interactivity.
     """
-    print("\n" + "=" * 60)
-    print("       DIET & FITNESS ASSISTANT CHATBOT")
-    print("=" * 60)
-    print("\nType 'exit', 'quit', or 'bye' to end the conversation.")
-    print("Type 'info' to see what I know about you.")
-    print("Type 'reset' to start a new conversation.")
-    print("Type 'debug' followed by your message to see intent/entities.")
-    print("-" * 60 + "\n")
+    # ANSI color codes
+    CYAN = '\033[96m'
+    GREEN = '\033[92m'
+    YELLOW = '\033[93m'
+    BLUE = '\033[94m'
+    MAGENTA = '\033[95m'
+    RESET = '\033[0m'
+    BOLD = '\033[1m'
+    
+    def print_header():
+        """Print chatbot header."""
+        print(f"\n{CYAN}{'=' * 60}{RESET}")
+        print(f"{CYAN}{BOLD}       🏋️ DIET & FITNESS ASSISTANT CHATBOT 🥗{RESET}")
+        print(f"{CYAN}{'=' * 60}{RESET}")
+    
+    def print_help():
+        """Print help commands."""
+        print(f"\n{YELLOW}📋 Commands:{RESET}")
+        print(f"  {GREEN}exit/quit{RESET}  - End conversation")
+        print(f"  {GREEN}info{RESET}       - See your stored profile")
+        print(f"  {GREEN}stats{RESET}      - View session statistics")
+        print(f"  {GREEN}streak{RESET}     - View your streak info")
+        print(f"  {GREEN}achievements{RESET} - View achievements")
+        print(f"  {GREEN}tip{RESET}        - Get a health tip")
+        print(f"  {GREEN}quote{RESET}      - Get motivation")
+        print(f"  {GREEN}reset{RESET}      - Start new conversation")
+        print(f"  {GREEN}save{RESET}       - Save your progress")
+        print(f"  {GREEN}debug <msg>{RESET} - Debug mode")
+        print(f"  {GREEN}help{RESET}       - Show this help")
+        print(f"{CYAN}{'-' * 60}{RESET}\n")
+    
+    print_header()
+    print_help()
     
     # Initialize chatbot
-    chatbot = DietFitnessChatbot()
+    chatbot = DietFitnessBot()
     
-    # Greeting
-    print("Bot: Hello! I'm your diet and fitness assistant. I can help you with:")
-    print("     - Calculating your BMI")
-    print("     - Creating personalized diet plans")
-    print("     - Suggesting workout routines")
-    print("     - Tracking your fitness goals")
-    print("\n     How can I help you today?\n")
+    # Show welcome message
+    print(f"\n{MAGENTA}Bot:{RESET} {chatbot.get_welcome_message()}\n")
+    
+    print(f"\n{BLUE}I can help you with:{RESET}")
+    print("     📊 Calculating your BMI")
+    print("     🥗 Creating personalized diet plans")
+    print("     💪 Suggesting workout routines")
+    print("     📈 Tracking your fitness goals")
+    print("     🔥 Daily motivation and health tips")
+    print(f"\n{BLUE}What would you like help with today?{RESET}\n")
     
     # Main conversation loop
     while True:
         try:
             # Get user input
-            user_input = input("You: ").strip()
+            user_input = input(f"{GREEN}You:{RESET} ").strip()
             
             # Check for empty input
             if not user_input:
@@ -180,19 +301,67 @@ def run_cli_chatbot():
             
             # Check for exit commands
             if user_input.lower() in ['exit', 'quit', 'bye', 'goodbye', 'stop', 'end']:
-                print("\nBot: Goodbye! Stay healthy and keep working towards your goals!")
-                print("     Remember: Consistency is the key to success!\n")
+                # Save progress before exit
+                chatbot.save_progress()
+                print(f"\n{MAGENTA}Bot:{RESET} Goodbye! 👋 Stay healthy and keep crushing your goals!")
+                print(f"     Remember: {chatbot.health_tips.get_motivational_quote()}\n")
                 break
             
             # Check for info command
             if user_input.lower() == 'info':
-                print(f"\nBot: {chatbot.get_user_summary()}\n")
+                print(f"\n{MAGENTA}Bot:{RESET} {chatbot.get_user_summary()}\n")
+                continue
+            
+            # Check for stats command
+            if user_input.lower() == 'stats':
+                print(f"\n{MAGENTA}Bot:{RESET}\n{chatbot.get_stats()}\n")
+                continue
+            
+            # Check for streak command
+            if user_input.lower() == 'streak':
+                streak = chatbot.memory.get_streak_info()
+                print(f"\n{MAGENTA}Bot:{RESET} 🔥 Streak Information:")
+                print(f"     Current streak: {streak['current_streak']} days")
+                print(f"     Longest streak: {streak['longest_streak']} days")
+                print(f"     Total sessions: {streak['total_sessions']}")
+                print(f"     {chatbot.memory.get_streak_message()}\n")
+                continue
+            
+            # Check for achievements command
+            if user_input.lower() == 'achievements':
+                print(f"\n{MAGENTA}Bot:{RESET}\n{chatbot.get_achievements()}\n")
+                continue
+            
+            # Check for tip command
+            if user_input.lower() == 'tip':
+                tip = chatbot.health_tips.get_random_tip()
+                print(f"\n{MAGENTA}Bot:{RESET} 💡 {tip}\n")
+                continue
+            
+            # Check for quote command
+            if user_input.lower() == 'quote':
+                quote = chatbot.health_tips.get_motivational_quote()
+                print(f"\n{MAGENTA}Bot:{RESET} 💪 {quote}\n")
                 continue
             
             # Check for reset command
             if user_input.lower() == 'reset':
-                chatbot.reset_conversation()
-                print("\nBot: Conversation reset! Let's start fresh. How can I help you?\n")
+                chatbot.reset()
+                print(f"\n{MAGENTA}Bot:{RESET} Conversation reset! Let's start fresh. How can I help you?\n")
+                continue
+            
+            # Check for save command
+            if user_input.lower() == 'save':
+                if chatbot.save_progress():
+                    print(f"\n{MAGENTA}Bot:{RESET} ✅ Your progress has been saved!\n")
+                else:
+                    print(f"\n{MAGENTA}Bot:{RESET} ❌ Failed to save progress.\n")
+                continue
+            
+            # Check for help command
+            if user_input.lower() == 'help':
+                print_help()
+                print(f"\n{MAGENTA}Bot:{RESET}\n{chatbot.rules_engine.get_help_menu()}\n")
                 continue
             
             # Check for debug command
@@ -200,7 +369,7 @@ def run_cli_chatbot():
                 debug_message = user_input[6:]
                 intent, confidence = chatbot.get_intent_confidence(debug_message)
                 entities = chatbot.get_entities(debug_message)
-                print(f"\n[DEBUG]")
+                print(f"\n{YELLOW}[DEBUG]{RESET}")
                 print(f"  Message: '{debug_message}'")
                 print(f"  Intent: {intent} ({confidence * 100:.1f}% confidence)")
                 print(f"  Entities: {entities}\n")
@@ -210,13 +379,14 @@ def run_cli_chatbot():
             response = chatbot.process_message(user_input)
             
             # Print response
-            print(f"\nBot: {response}\n")
+            print(f"\n{MAGENTA}Bot:{RESET} {response}\n")
             
         except KeyboardInterrupt:
-            print("\n\nBot: Goodbye! Take care!\n")
+            chatbot.save_progress()
+            print(f"\n\n{MAGENTA}Bot:{RESET} Progress saved. Goodbye! Take care! 👋\n")
             break
         except Exception as e:
-            print(f"\nBot: Oops! Something went wrong: {str(e)}")
+            print(f"\n{MAGENTA}Bot:{RESET} Oops! Something went wrong: {str(e)}")
             print("     Please try again.\n")
 
 
