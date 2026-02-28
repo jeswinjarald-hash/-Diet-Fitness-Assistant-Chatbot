@@ -133,17 +133,18 @@ class DietFitnessBot:
     
     def _update_memory_from_entities(self, entities: dict) -> None:
         """Update memory with extracted entities."""
-        if 'weight' in entities:
+        # Only update if the entity value is not None to avoid overwriting stored data
+        if entities.get('weight'):
             self.memory.update_user_data('weight', entities['weight'])
-        if 'height' in entities:
+        if entities.get('height'):
             self.memory.update_user_data('height', entities['height'])
-        if 'age' in entities:
+        if entities.get('age'):
             self.memory.update_user_data('age', entities['age'])
-        if 'gender' in entities:
+        if entities.get('gender'):
             self.memory.update_user_data('gender', entities['gender'])
-        if 'activity_level' in entities:
+        if entities.get('activity_level'):
             self.memory.update_user_data('activity_level', entities['activity_level'])
-        if 'goal' in entities:
+        if entities.get('goal'):
             self.memory.set_goal(entities['goal'])
     
     def _generate_response(self, intent: str, entities: dict, confidence: float) -> str:

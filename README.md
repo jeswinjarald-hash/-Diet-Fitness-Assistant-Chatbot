@@ -1,4 +1,4 @@
-# Diet & Fitness Assistant Chatbot
+# Diet & Fitness Assistant Chatbot 🏋️🥗
 
 A complete conversational AI chatbot for diet and fitness assistance built in Python.
 
@@ -8,6 +8,11 @@ A complete conversational AI chatbot for diet and fitness assistance built in Py
 - **Entity Extraction**: Regex-based extraction for weight, height, age, and fitness goals
 - **Rule-Based Reasoning**: Generates personalized diet plans, workout routines, and BMI calculations
 - **Conversation Memory**: Remembers user information and goals for personalized responses
+- **Streak Tracking**: Tracks daily usage streaks to encourage consistency
+- **Achievements System**: Unlockable achievements for fitness milestones
+- **Session Statistics**: Tracks conversation metrics and topic usage
+- **Health Tips & Motivation**: Daily tips and motivational quotes
+- **Data Persistence**: Saves user progress between sessions
 - **Modular Architecture**: Clean separation of concerns with dedicated modules
 
 ## Project Structure
@@ -15,7 +20,10 @@ A complete conversational AI chatbot for diet and fitness assistance built in Py
 ```
 chat bot/
 ├── data/
-│   └── intents.json          # Intent training dataset
+│   ├── intents.json          # Intent training dataset
+│   ├── health_tips.json      # Health tips database
+│   ├── motivation.json       # Motivational quotes
+│   └── user_memory.json      # Saved user data (generated)
 ├── nlp/
 │   ├── __init__.py
 │   ├── classifier.py         # Intent classifier (CountVectorizer + MultinomialNB)
@@ -23,12 +31,22 @@ chat bot/
 ├── core/
 │   ├── __init__.py
 │   ├── rules.py              # Rule-based reasoning engine
-│   └── memory.py             # Conversation memory management
+│   ├── memory.py             # Conversation memory management
+│   └── utils.py              # Health tips, fitness calculator, food database
 ├── models/
 │   └── intent_classifier.pkl # Trained model (generated after training)
 ├── train/
 │   ├── __init__.py
 │   └── train_classifier.py   # Training script
+├── tests/
+│   ├── __init__.py
+│   ├── run_tests.py          # Test runner
+│   ├── test_classifier.py    # Classifier tests
+│   ├── test_entities.py      # Entity extraction tests
+│   ├── test_integration.py   # Integration tests
+│   ├── test_memory.py        # Memory system tests
+│   ├── test_rules.py         # Rules engine tests
+│   └── test_utils.py         # Utilities tests
 ├── chatbot.py                # Main chatbot controller
 ├── main.py                   # Entry point
 ├── requirements.txt          # Dependencies
@@ -91,7 +109,14 @@ Once the chatbot is running:
 | Command | Description |
 |---------|-------------|
 | `info` | See what the bot knows about you |
+| `stats` | View session statistics |
+| `streak` | View your streak information |
+| `achievements` | View unlocked achievements |
+| `tip` | Get a random health tip |
+| `quote` | Get a motivational quote |
+| `save` | Save your progress |
 | `reset` | Clear conversation memory |
+| `help` | Show help menu |
 | `debug <message>` | See intent classification and entity extraction |
 | `exit` / `quit` / `bye` | End the conversation |
 
@@ -147,6 +172,11 @@ Bot: Goodbye! Stay healthy and keep working towards your goals!
 | `user_info` | Provide personal stats | "my weight is 70 kg", "i am 25 years old" |
 | `water_intake` | Hydration advice | "how much water should i drink" |
 | `protein_intake` | Protein requirements | "how much protein do i need" |
+| `motivation` | Get motivated | "motivate me", "i need inspiration" |
+| `progress` | Track progress | "show my progress", "how am i doing" |
+| `sleep` | Sleep advice | "how much sleep do i need" |
+| `supplements` | Supplement advice | "what supplements should i take" |
+| `stretching` | Flexibility exercises | "stretching routine", "how to stretch" |
 | `about_bot` | Bot information | "who are you", "what can you do" |
 
 ## Entity Extraction
@@ -232,6 +262,20 @@ Edit `nlp/classifier.py` to modify:
 - **scikit-learn**: Machine learning library for intent classification
 - **numpy**: Numerical computing library
 
+## Running Tests
+
+Run all tests:
+
+```bash
+python -m pytest tests/
+```
+
+Or use the test runner:
+
+```bash
+python tests/run_tests.py
+```
+
 ## Troubleshooting
 
 ### Model not found error
@@ -252,6 +296,10 @@ python main.py --train-only
 
 MIT License - Feel free to use and modify!
 
-## Author
+## Contributing
 
-Built as a conversational AI demonstration project.
+Contributions are welcome! Feel free to:
+- Add new intents to `data/intents.json`
+- Improve entity extraction patterns
+- Add new health tips and motivational quotes
+- Enhance diet/workout plans
